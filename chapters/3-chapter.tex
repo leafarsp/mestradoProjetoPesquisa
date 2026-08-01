@@ -1,0 +1,174 @@
+% ---------------------------------------------------------------
+% Capítulo 3 - Metodologia e Recursos
+% Projeto de Pesquisa - Mestrado PPGESE/UFSC
+% ---------------------------------------------------------------
+
+\chapter{Metodologia e Recursos}
+\label{cap:metodologia}
+
+Este capítulo descreve a classificação metodológica da pesquisa, as etapas
+previstas para seu desenvolvimento -- organizadas em correspondência direta
+com os objetivos específicos apresentados na
+Seção~\ref{subsec:objetivos-especificos} --, o estudo de caso que servirá de
+base para a aplicação da metodologia, e os recursos computacionais e
+ferramentais necessários à sua execução.
+
+\section{Classificação da pesquisa}
+\label{sec:classificacao-pesquisa}
+
+Quanto à natureza, trata-se de pesquisa aplicada, na medida em que busca
+gerar conhecimento com aplicação prática direta -- a saber, uma metodologia
+de verificação formal aplicável a implementações reais de MPC-ADMM em
+sistemas embarcados. Quanto à abordagem, a pesquisa é predominantemente
+qualitativa, uma vez que seu principal produto consiste em provas formais e
+na análise de sua relação com resultados teóricos preexistentes, ainda que
+etapas de implementação e verificação envolvam elementos quantitativos
+(e.g., tempo de verificação, número de obligations de prova, limites
+numéricos obtidos). Quanto aos objetivos, classifica-se como pesquisa
+exploratória e metodológica, dado que investiga a viabilidade de estender
+uma metodologia existente -- a de \citeonline{cohen2018} -- a uma nova
+classe de algoritmos. Quanto aos procedimentos, a pesquisa combina
+levantamento bibliográfico, desenvolvimento metodológico e estudo de caso
+experimental, este último consistindo na implementação, especificação e
+verificação formal de um algoritmo MPC-ADMM concreto.
+
+\section{Etapas metodológicas}
+\label{sec:etapas}
+
+As etapas metodológicas seguem a estrutura dos objetivos específicos
+definidos no Capítulo~\ref{cap:introducao}, sendo descritas a seguir.
+
+\subsection{Etapa 1 -- Revisão da literatura}
+\label{subsec:etapa1}
+
+Consiste no levantamento sistemático e na análise crítica da literatura
+sobre (i) estabilidade e factibilidade recursiva de esquemas MPC-ADMM com
+número finito de iterações, e (ii) verificação formal de algoritmos de
+otimização, com ênfase no trabalho de \citeonline{cohen2018}. Essa etapa é
+conduzida com apoio do fluxo de gestão bibliográfica já estabelecido
+(Zotero + Obsidian, com notas de literatura vinculadas por \textit{citekey}
+e indexação via Dataview), permitindo a organização incremental dos
+conceitos, lacunas e resultados relevantes à medida que a leitura avança.
+
+\subsection{Etapa 2 -- Especificação formal do algoritmo ADMM em ACSL}
+\label{subsec:etapa2}
+
+Consiste na tradução das propriedades matemáticas de interesse -- otimalidade
+aproximada, satisfação das restrições do MPC, contração da sequência de
+iterados e limites sobre o erro de arredondamento -- em pré-condições,
+pós-condições e invariantes de laço expressos em ACSL, para cada uma das
+três etapas do ADMM (atualização de $x$, de $z$ e da variável dual
+$\lambda$). Esta etapa inclui a definição do modelo matemático de referência
+(em aritmética real) contra o qual o comportamento do código será
+contrastado.
+
+\subsection{Etapa 3 -- Implementação em C}
+\label{subsec:etapa3}
+
+Consiste na implementação, em linguagem C, de uma versão do algoritmo
+MPC-ADMM com número fixo e finito de iterações, estruturada de forma
+compatível com os requisitos de anotação e verificação do Frama-C (por
+exemplo, uso de laços com limites explícitos, ausência de alocação dinâmica
+não controlada e representação explícita das dimensões das matrizes
+envolvidas).
+
+\subsection{Etapa 4 -- Verificação com Frama-C/WP}
+\label{subsec:etapa4}
+
+Consiste na submissão do código anotado ao plugin WP do Frama-C, gerando as
+obrigações de prova correspondentes e conduzindo sua verificação por meio de
+solucionadores SMT (Alt-Ergo, Z3 e/ou CVC4). Espera-se que esta etapa seja
+iterativa, com refinamento sucessivo das anotações ACSL até que as
+obrigações de prova sejam integralmente discarregadas ou até que se
+identifiquem limitações fundamentais da abordagem para determinadas
+propriedades.
+
+\subsection{Etapa 5 -- Tratamento de erros de ponto flutuante com Gappa}
+\label{subsec:etapa5}
+
+Consiste na modelagem, em Gappa, das operações aritméticas de ponto
+flutuante realizadas pelo algoritmo, com vistas a obter limites rigorosos
+sobre os erros de arredondamento acumulados ao longo das iterações do ADMM,
+e na incorporação desses limites às pré-condições e invariantes
+especificados em ACSL na Etapa 2, de modo a viabilizar sua verificação
+conjunta com o Frama-C/WP.
+
+\subsection{Etapa 6 -- Análise da relação com as garantias teóricas de estabilidade}
+\label{subsec:etapa6}
+
+Consiste na análise comparativa entre as propriedades verificadas em nível
+de código (Etapas 4 e 5) e as condições estabelecidas na literatura de
+controle para estabilidade e factibilidade recursiva do MPC-ADMM em
+aritmética real (Seção~\ref{sec:estabilidade-mpc-admm}), explicitando
+quais hipóteses adicionais -- se houver -- são necessárias para que as
+garantias de código impliquem, ou sejam compatíveis com, as garantias de
+controle.
+
+\subsection{Etapa 7 -- Discussão e generalização}
+\label{subsec:etapa7}
+
+Consiste na consolidação dos resultados obtidos, na discussão das
+limitações da metodologia empregada e na indicação de possíveis extensões a
+outras variantes de ADMM (e.g., ADMM com passos aceleração, ADMM
+distribuído) ou a outros algoritmos de otimização de primeira ordem
+utilizados em MPC.
+
+\section{Estudo de caso}
+\label{sec:estudo-de-caso}
+
+A metodologia será aplicada a um sistema de controle de referência, a ser
+definido com base em exemplos consolidados na literatura de MPC (e.g., um
+sistema massa-mola-amortecedor ou um sistema de referência utilizado nos
+trabalhos de \citeonline{srikanthan2024}, \citeonline{vanleeuwen2024} ou
+\citeonline{schulzedarup2021}), de modo a permitir comparação direta com os
+resultados teóricos de estabilidade e factibilidade recursiva já
+estabelecidos para esse tipo de sistema. A escolha de um sistema de baixa
+dimensão nas etapas iniciais é intencional, visando isolar as dificuldades
+inerentes à verificação formal do algoritmo daquelas associadas à escala do
+problema de otimização.
+
+\section{Recursos}
+\label{sec:recursos}
+
+\subsection{Ferramentas de verificação formal}
+\label{subsec:recursos-verificacao}
+
+\begin{itemize}
+  \item \textbf{Frama-C} (com o plugin \textbf{WP}): ambiente de análise
+  estática e geração de obrigações de prova a partir de código C anotado em
+  ACSL;
+  \item \textbf{ACSL}: linguagem de especificação formal utilizada para
+  anotar pré-condições, pós-condições e invariantes;
+  \item \textbf{Solucionadores SMT}: Alt-Ergo, Z3 e/ou CVC4, utilizados pelo
+  WP para descarregar as obrigações de prova geradas;
+  \item \textbf{Gappa}: ferramenta para prova automática de propriedades
+  sobre erros de arredondamento em aritmética de ponto flutuante.
+\end{itemize}
+
+\subsection{Ferramentas de desenvolvimento e escrita}
+\label{subsec:recursos-desenvolvimento}
+
+\begin{itemize}
+  \item Linguagem \textbf{C} para a implementação do algoritmo MPC-ADMM;
+  \item \textbf{VS Code} com a extensão \textit{LaTeX Workshop} para a
+  redação do texto da dissertação, com compilação via
+  \texttt{pdflatex~$\rightarrow$~bibtex~$\rightarrow$~pdflatex~$\times2$},
+  utilizando o template \texttt{ufscthesisA4-alf.sty} (abnTeX2);
+  \item \textbf{GitHub} para versionamento do código-fonte e do texto da
+  dissertação (repositório \texttt{leafarsp/dissertacao-mestrado},
+  \textit{branch} \texttt{dev});
+  \item \textbf{Zotero} (v.~9.0.1) integrado ao \textbf{Obsidian}, para
+  gestão da revisão bibliográfica, com notas de literatura exportadas em
+  formato ABNT e indexadas via Dataview (vault versionado em
+  \texttt{leafarsp/mestradoOsidian}).
+\end{itemize}
+
+\subsection{Recursos computacionais}
+\label{subsec:recursos-computacionais}
+
+A execução do Frama-C/WP, dos solucionadores SMT e do Gappa não demanda
+recursos computacionais excepcionais, sendo compatível com estações de
+trabalho convencionais. Recursos computacionais adicionais poderão ser
+necessários caso o estudo de caso seja estendido a sistemas de maior
+dimensão, hipótese a ser avaliada ao longo do desenvolvimento do trabalho
+(Etapa~7).

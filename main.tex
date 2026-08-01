@@ -1,0 +1,235 @@
+%% ------------------------------------------------------------------------
+%% ------------------------------------------------------------------------
+%% Modelo UFSC para Trabalhos Academicos (tese de doutorado, dissertação de
+%% mestrado) utilizando a classe abntex2
+%%
+%% Autor: Alisson Lopes Furlani
+%% 	Modificações:
+%%	- 27/08/2019: Alisson L. Furlani, add pacote 'glossaries' para listas
+%%	- 15/10/2019: Valdir P. de Tomin Jr., criação de novos comandos, pequenas alterações de layout em alguns elementos pré-textuais, inclusão de cabeçalho com número do capítulo nos elementos textuais, uso do estilo abntex2-alf com \bibliographystyle para referências (havia um problema de compilação com arquivos do abntex2 na forma anterior criada e revisada por Alisson L. Furlani), criação das listas de símbolos e abreviaturas de forma automática com tocloft através dos comandos \simbolo e \sigla
+%% ------------------------------------------------------------------------
+%% ------------------------------------------------------------------------
+
+\pdfminorversion=7
+
+\documentclass[
+	% -- opções da classe memoir --
+	12pt,				% tamanho da fonte
+	openright,			% capítulos começam em pág ímpar (insere página vazia caso preciso)
+	twoside,			% para impressão no anverso. Oposto a twoside
+	a4paper,			% tamanho do papel. 
+	% -- opções da classe abntex2 --
+	chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	%subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE,% títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização
+	%french,				% idioma adicional para hifenização
+	%spanish,			% idioma adicional para hifenização
+	brazil				% o último idioma é o principal do documento
+	]{abntex2}
+
+\usepackage{setup/ufscthesisA4-alf}
+
+% ---
+% Inclusão de pacotes adicionais (conforme necessidade do autor)
+% ---
+% Devem ser inclusos no arquivo setup/myPackages.tex
+% ---
+\input{./setup/myPackages.tex}
+% ---
+
+% ---
+% Definição de novos comandos (conforme necessidade do autor)
+% ---
+% Devem ser inclusos no arquivo setup/myCommands.tex
+% ---
+\input{./setup/myCommands.tex}
+% ---
+
+% ---
+% Dados gerais do documento
+% ---
+% Inclusão do nome do autor, título, orientador, membros da banca, curso etc
+% Devem ser editados no arquivo setup/information.tex
+% ---
+\input{./setup/information.tex}
+% ---
+
+% ---
+% Configurações de aparência do PDF final
+% ---
+% informações do PDF
+\makeatletter
+\hypersetup{
+     	%pagebackref=true,
+	pdftitle={\@title}, 
+	pdfauthor={\@author},
+    	pdfsubject={\imprimirpreambulo},
+	pdfcreator={LaTeX with abnTeX2},
+	pdfkeywords={ufsc, latex, abntex2}, 
+	colorlinks=true,       			% false: boxed links; true: colored links
+    	linkcolor=black,	        	% color of internal links
+    	citecolor=black,	       		% color of links to bibliography
+    	filecolor=black,	      		% color of file links
+	urlcolor=black,
+	bookmarksdepth=4
+}
+\makeatother
+% ---
+    
+% ---
+% compila o índice
+% ---
+\makeindex
+% ---
+
+% ----------------------------------------------------------
+% Início do documento
+% ----------------------------------------------------------
+\begin{document}
+
+% Seleciona o idioma do documento (conforme pacotes do babel)
+%\selectlanguage{english}
+\selectlanguage{brazil}
+
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing 
+
+% Espaçamento 1.5 entre linhas
+% \OnehalfSpacing
+
+% Corrige justificação
+\sloppy
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+% Capa, folha de rosto, ficha bibliografica, errata, folha de aprovação
+% Dedicatória, agradecimentos, epígrafe, resumos, listas
+% ---
+\begin{elementosPreTextuais}
+% ---
+% Capa
+% ---
+\imprimircapa
+% ---
+
+\setcounter{page}{3}
+
+% ---
+% Folha de rosto
+% (o * indica que haverá a ficha bibliográfica)
+% ---
+\imprimirfolhaderosto*
+% ---
+%
+% ---
+% Inserir a ficha bibliografica
+% ---
+% http://ficha.bu.ufsc.br/
+%\begin{fichacatalografica}
+%    \includepdf{beforetext/Ficha_Catalografica.pdf}
+%\end{fichacatalografica}
+% ---
+
+% ---
+% Folha de aprovação
+% ---
+% A folha de aprovação é feita em arquivo separado (para facilitar a impressão / eventual mudança de membro pelo suplente / inclusão da folha escaneada).
+% O arquivo de edição da folha de aprovacao  está em beforetext/aprovacao.tex
+% ---
+%\includefolhadeaprovacao
+% ---
+
+% ---
+% Elementos pré-textuais não obrigatórios
+% ---
+% Os elementos pré-textuais devem ser editados em beforetext/beforetext_optiona.tex
+% ---
+%\input{./beforetext/beforetext_optional.tex}
+% ---
+
+% ---
+% Resumo
+% ---
+% O resumo e o abstract devem ser editados em beforetext/resumo.tex
+% ---
+%\input{./beforetext/resumo.tex}
+
+% -----------------------------
+% LISTAS (não obrigatórias)
+% -----------------------------
+% Lista de figuras
+% ---
+%\imprimirlistadefiguras
+% ---
+
+% ---
+% Lista de tabelas
+% ---
+%\imprimirlistadetabelas
+% ---
+
+% ---
+% Lista de abreviaturas
+% ---
+%\imprimirlistadeabreviaturas
+% ---
+
+% ---
+% Lista de símbolos
+% ---
+%\imprimirlistadesimbolos
+% ---
+
+% ---
+% Sumário
+% ---
+\imprimirsumario
+% ---
+
+\end{elementosPreTextuais}
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\begin{elementosTextuais}
+
+\input{./chapters/1-chapter.tex}
+\input{./chapters/2-chapter.tex}
+\input{./chapters/3-chapter.tex}
+\input{./chapters/4-chapter.tex}
+\input{./chapters/5-chapter.tex}
+
+\end{elementosTextuais}
+
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\begin{elementosPosTextuais}
+
+% ----------------------------------------------------------
+% Referências bibliográficas
+% ----------------------------------------------------------
+\bibliographystyle{abntex2-alf}
+\bibliography{bibliografia.bib}
+
+% ----------------------------------------------------------
+% Apêndices
+% ----------------------------------------------------------
+
+% ---
+
+% ----------------------------------------------------------
+% Anexos
+% ----------------------------------------------------------
+% \begin{anexosenv}
+% 	\input{aftertext/anexo_a}
+% \end{anexosenv}
+%---
+
+\end{elementosPosTextuais}
+
+\end{document}

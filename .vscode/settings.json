@@ -1,0 +1,45 @@
+{
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                 "-f",
+                "-pdf",
+                "-interaction=nonstopmode",
+                "-synctex=1",
+                "-file-line-error",
+                "%DOC%"
+            ]
+        }
+    ],
+
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "latexmk (force)",
+            "tools": [
+                "latexmk"
+            ]
+        }
+    ],
+
+    "latex-workshop.latex.recipe.default": "latexmk (force)",
+
+    "latex-workshop.latex.autoBuild.run": "onSave",
+
+    "latex-workshop.view.pdf.viewer": "tab",
+
+    "latex-workshop.view.pdf.invert": 0.9,
+
+
+    "latex-workshop.view.pdf.tab.refreshDisplayedFileOnCompilation": true,
+
+    "latex-workshop.latex.autoClean.run": "never",
+
+    "latex-workshop.latex.clean.fileTypes": [
+  "*.aux", "*.bbl", "*.bcf", "*.blg", "*.log", "*.out",
+  "*.synctex.gz", "*.fdb_latexmk", "*.fls", "*.toc",
+  "*.lof", "*.lot", "*.loa", "*.los", "*.loq",
+  "*.lem", "*.equ", "*.run.xml", "*.idx", "*.ilg", "*.ind"
+    ]
+}

@@ -1,0 +1,132 @@
+% ---------------------------------------------------------------
+% Capítulo 5 - Cronograma
+% Projeto de Pesquisa - Mestrado PPGESE/UFSC
+% ---------------------------------------------------------------
+
+\chapter{Cronograma}
+\label{cap:cronograma}
+
+O cronograma proposto abrange o período de agosto de 2026 a dezembro de
+2027, contemplando três marcos principais: (i) o exame de qualificação,
+previsto para meados de outubro de 2026; (ii) a submissão de um artigo
+científico decorrente dos resultados parciais da pesquisa, prevista para
+meados de 2027; e (iii) a defesa final da dissertação, prevista para o
+final de 2027. As atividades listadas correspondem às etapas metodológicas
+descritas no Capítulo~\ref{cap:metodologia}, complementadas pelas atividades
+de redação, publicação e defesa. As datas são apresentadas em nível mensal
+e devem ser entendidas como estimativas sujeitas a ajuste ao longo da
+execução do projeto.
+
+\section{Atividades}
+\label{sec:atividades-cronograma}
+
+\begin{description}
+  \item[A1] Revisão da literatura (Etapa~1, Seção~\ref{subsec:etapa1})
+  \item[A2] Especificação formal em ACSL do algoritmo ADMM (Etapa~2, Seção~\ref{subsec:etapa2})
+  \item[A3] Implementação em C do MPC-ADMM (Etapa~3, Seção~\ref{subsec:etapa3})
+  \item[A4] Verificação com Frama-C/WP (Etapa~4, Seção~\ref{subsec:etapa4})
+  \item[A5] Tratamento de erros de ponto flutuante com Gappa (Etapa~5, Seção~\ref{subsec:etapa5})
+  \item[A6] Análise da relação com as garantias teóricas de estabilidade (Etapa~6, Seção~\ref{subsec:etapa6})
+  \item[A7] Redação e finalização do projeto de pesquisa
+  \item[A8] Exame de qualificação
+  \item[A9] Redação de artigo científico decorrente dos resultados parciais
+  \item[A10] Submissão do artigo e atendimento a revisões
+  \item[A11] Redação dos capítulos da dissertação
+  \item[A12] Discussão, generalização e revisão geral do texto (Etapa~7, Seção~\ref{subsec:etapa7})
+  \item[A13] Preparação e defesa final da dissertação
+\end{description}
+
+\section{Cronograma 2026}
+\label{sec:cronograma-2026}
+
+\begin{table}[htb]
+\caption{Cronograma de atividades -- 2026}
+\label{tab:cronograma-2026}
+\centering
+\begin{tabular}{l c c c c c}
+\hline
+\textbf{Atividade} & \textbf{Ago} & \textbf{Set} & \textbf{Out} & \textbf{Nov} & \textbf{Dez} \\
+\hline
+A1  & X & X &   &   &   \\
+A2  &   &   &   & X & X \\
+A3  &   &   &   & X & X \\
+A7  & X & X &   &   &   \\
+A8  &   &   & X &   &   \\
+\hline
+\end{tabular}
+\legend{Fonte: elaborado pelo autor.}
+\end{table}
+
+O exame de qualificação (A8) está previsto para meados de outubro de 2026.
+Até essa data, concentram-se os esforços de consolidação da revisão de
+literatura (A1) e de finalização do texto do projeto de pesquisa (A7). Após
+a qualificação, iniciam-se as atividades de especificação formal em ACSL
+(A2) e de implementação do algoritmo em C (A3), que constituem a base para
+as etapas de verificação subsequentes.
+
+\section{Cronograma 2027}
+\label{sec:cronograma-2027}
+
+\begin{table}[htb]
+\caption{Cronograma de atividades -- 2027 (1\textsuperscript{o} semestre)}
+\label{tab:cronograma-2027-s1}
+\centering
+\begin{tabular}{l c c c c c c}
+\hline
+\textbf{Atividade} & \textbf{Jan} & \textbf{Fev} & \textbf{Mar} & \textbf{Abr} & \textbf{Mai} & \textbf{Jun} \\
+\hline
+A3  & X &   &   &   &   &   \\
+A4  & X & X & X &   &   &   \\
+A5  &   &   & X & X & X &   \\
+A6  &   &   &   &   & X & X \\
+A9  &   &   &   &   & X & X \\
+A11 &   &   & X & X & X & X \\
+\hline
+\end{tabular}
+\legend{Fonte: elaborado pelo autor.}
+\end{table}
+
+\begin{table}[htb]
+\caption{Cronograma de atividades -- 2027 (2\textsuperscript{o} semestre)}
+\label{tab:cronograma-2027-s2}
+\centering
+\begin{tabular}{l c c c c c c}
+\hline
+\textbf{Atividade} & \textbf{Jul} & \textbf{Ago} & \textbf{Set} & \textbf{Out} & \textbf{Nov} & \textbf{Dez} \\
+\hline
+A9  & X &   &   &   &   &   \\
+A10 & X & X &   & X &   &   \\
+A6  & X & X &   &   &   &   \\
+A11 & X & X & X &   &   &   \\
+A12 &   &   & X & X &   &   \\
+A13 &   &   &   &   & X & X \\
+\hline
+\end{tabular}
+\legend{Fonte: elaborado pelo autor.}
+\end{table}
+
+A verificação com Frama-C/WP (A4) e o tratamento de erros de ponto
+flutuante com Gappa (A5) concentram-se no primeiro semestre de 2027, por
+serem etapas iterativas que tendem a demandar refinamento sucessivo das
+anotações ACSL. A redação do artigo científico (A9) tem início ainda no
+primeiro semestre, tão logo resultados parciais de verificação estejam
+disponíveis (a partir de A4/A5), com submissão prevista para julho de 2027
+(A10); o intervalo reservado em outubro de 2027 para A10 contempla o
+atendimento a eventuais revisões solicitadas pelos avaliadores. A redação
+dos capítulos da dissertação (A11) acompanha o desenvolvimento das etapas
+técnicas, sendo concentrada nos capítulos de metodologia e resultados
+parciais no primeiro semestre e nos capítulos de resultados finais e
+conclusão no segundo semestre. As atividades de discussão e generalização
+(A12) e de revisão geral do texto precedem a preparação da defesa final
+(A13), prevista para o final de dezembro de 2027.
+
+\section{Observações}
+\label{sec:observacoes-cronograma}
+
+O cronograma admite sobreposição entre atividades de natureza distinta
+(e.g., redação e etapas técnicas), refletindo a prática usual de
+desenvolvimento incremental de uma dissertação. As datas de submissão do
+artigo científico (A9/A10) dependem da identificação de um periódico ou
+evento adequado ao escopo do trabalho, decisão a ser tomada em conjunto com
+o orientador ao longo do primeiro semestre de 2027, o que pode implicar
+ajustes no intervalo aqui proposto.
