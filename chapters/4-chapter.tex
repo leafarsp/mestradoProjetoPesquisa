@@ -1,211 +1,174 @@
 % ---------------------------------------------------------------
-% Capítulo 4 - Revisão Bibliográfica
+% Capítulo 4 - Metodologia e Recursos
 % Projeto de Pesquisa - Mestrado PPGESE/UFSC
 % ---------------------------------------------------------------
 
-\chapter{Revisão Bibliográfica}
-\label{cap:revisao-bibliografica}
+\chapter{Metodologia e Recursos}
+\label{cap:metodologia}
 
-Este capítulo apresenta uma análise individualizada de cada um dos
-trabalhos que fundamentam este projeto, complementando a discussão
-integrada já realizada no Capítulo~\ref{cap:referencial-teorico}. Para
-cada trabalho, são reportados indicadores bibliométricos (veículo de
-publicação, classificação Qualis, número de citações do trabalho e
-indicadores do autor principal), seguidos de uma análise de seu conteúdo e
-de sua contribuição específica para este mestrado.
+Este capítulo descreve a classificação metodológica da pesquisa, as etapas
+previstas para seu desenvolvimento -- organizadas em correspondência direta
+com os objetivos específicos apresentados na
+Seção~\ref{subsec:objetivos-especificos} --, o estudo de caso que servirá de
+base para a aplicação da metodologia, e os recursos computacionais e
+ferramentais necessários à sua execução.
 
-\begin{quote}
-\textbf{Nota metodológica.} Os indicadores de citação e os índices h/i10 dos
-autores foram levantados a partir de perfis públicos (Google Scholar,
-ResearchGate, Semantic Scholar) e estão sujeitos a alteração ao longo do
-tempo; recomenda-se nova consulta próxima à entrega final do texto. A
-classificação Qualis depende da área de avaliação vinculada ao programa
-(PPGESE) e do quadriênio vigente na Plataforma Sucupira (CAPES), não sendo
-diretamente obtida por ferramentas de busca acadêmica; os valores indicados
-como \emph{a confirmar} devem ser verificados diretamente na Plataforma
-Sucupira antes da versão final do texto.
-\end{quote}
+\section{Classificação da pesquisa}
+\label{sec:classificacao-pesquisa}
 
-\section{Tese: Formal Verification and Validation of Convex Optimization Algorithms for Model Predictive Control}
-\label{sec:revisao-cohen2018}
+Quanto à natureza, trata-se de pesquisa aplicada, na medida em que busca
+gerar conhecimento com aplicação prática direta -- a saber, uma metodologia
+de verificação formal aplicável a implementações reais de MPC-ADMM em
+sistemas embarcados. Quanto à abordagem, a pesquisa é predominantemente
+qualitativa, uma vez que seu principal produto consiste em provas formais e
+na análise de sua relação com resultados teóricos preexistentes, ainda que
+etapas de implementação e verificação envolvam elementos quantitativos
+(e.g., tempo de verificação, número de obligations de prova, limites
+numéricos obtidos). Quanto aos objetivos, classifica-se como pesquisa
+exploratória e metodológica, dado que investiga a viabilidade de estender
+uma metodologia existente -- a de \citeonline{cohen2018} -- a uma nova
+classe de algoritmos. Quanto aos procedimentos, a pesquisa combina
+levantamento bibliográfico, desenvolvimento metodológico e estudo de caso
+experimental, este último consistindo na implementação, especificação e
+verificação formal de um algoritmo MPC-ADMM concreto.
 
-\begin{itemize}
-  \item \textbf{Veículo}: Tese de doutorado, Université de Toulouse (não se
-  aplica classificação Qualis de periódico; o trabalho é a referência
-  metodológica primária deste projeto). Parte de seu conteúdo foi publicada
-  no artigo \textit{Verification and Validation of Convex Optimization
-  Algorithms for Model Predictive Control}, \textbf{Journal of Aerospace
-  Information Systems}, v.~17, n.~5, p.~257--270, 2020 (Qualis \emph{a
-  confirmar} na Plataforma Sucupira, área de avaliação do PPGESE).
-  \item \textbf{Citações do trabalho}: o artigo correspondente de 2020
-  possui um número modesto de citações (\emph{a confirmar}; dado sujeito a
-  variação ao longo do tempo).
-  \item \textbf{Autor principal}: Raphaël Cohen.
-  \item \textbf{Índice h do autor principal}: \emph{a confirmar}
-  (perfil no Google Scholar indica um número total de citações da ordem de
-  algumas dezenas, compatível com uma produção ainda concentrada em poucos
-  trabalhos de doutorado e pós-doutorado).
-  \item \textbf{Índice i10}: \emph{a confirmar}.
-  \item \textbf{Citações do autor principal}: da ordem de poucas dezenas no
-  total, segundo perfil público consultado (Google Scholar, área de
-  \textit{Formal Methods, Convex Optimization, Software Verification}).
-\end{itemize}
+\section{Etapas metodológicas}
+\label{sec:etapas}
 
-A tese de \citeonline{cohen2018} constitui o principal trabalho de
-referência metodológica deste projeto. Nela, o autor desenvolve uma
-metodologia completa de verificação formal de algoritmos de otimização
-convexa em nível de implementação, aplicada ao método do Elipsoide no
-contexto de MPC de horizonte deslizante (\textit{receding horizon
-control}). A contribuição central do trabalho é demonstrar que é possível
-combinar lógica de Hoare, anotações em ACSL e as ferramentas Frama-C/WP e
-Gappa para produzir, simultaneamente, (i) provas de corretude funcional --
-isto é, de que o código de fato implementa o algoritmo especificado -- e
-(ii) provas de robustez numérica, delimitando rigorosamente os erros de
-arredondamento decorrentes da aritmética de ponto flutuante. O autor
-discute ainda as opções de codificação das propriedades e de suas provas,
-bem como as limitações práticas dessas opções, e propõe modificações ao
-algoritmo do Elipsoide voltadas a controlar sua estabilidade numérica.
+As etapas metodológicas seguem a estrutura dos objetivos específicos
+definidos no Capítulo~\ref{cap:introducao}, sendo descritas a seguir.
 
-\textbf{Contribuição para este mestrado.} Este trabalho fornece o
-\emph{molde metodológico} que este projeto propõe estender: a estrutura de
-verificação (especificação em ACSL, prova via Frama-C/WP, tratamento de
-erros via Gappa) desenvolvida por Cohen para o método do Elipsoide será
-adaptada ao algoritmo ADMM aplicado ao MPC. Além do molde metodológico, a
-tese também expõe, de forma indireta, a principal lacuna que este projeto
-busca preencher: o próprio autor não trata do ADMM, deixando em aberto a
-questão de se sua abordagem é extensível a algoritmos de otimização de
-primeira ordem com estrutura iterativa por blocos, distinta da estrutura
-do método do Elipsoide.
+\subsection{Etapa 1 -- Revisão da literatura}
+\label{subsec:etapa1}
 
-\section{Artigo: Closed-loop Analysis of ADMM-based Suboptimal Linear Model Predictive Control}
-\label{sec:revisao-srikanthan2024}
+Consiste no levantamento sistemático e na análise crítica da literatura
+sobre (i) estabilidade e factibilidade recursiva de esquemas MPC-ADMM com
+número finito de iterações, e (ii) verificação formal de algoritmos de
+otimização, com ênfase no trabalho de \citeonline{cohen2018}. Essa etapa é
+conduzida com apoio do fluxo de gestão bibliográfica já estabelecido
+(Zotero + Obsidian, com notas de literatura vinculadas por \textit{citekey}
+e indexação via Dataview), permitindo a organização incremental dos
+conceitos, lacunas e resultados relevantes à medida que a leitura avança.
 
-\begin{itemize}
-  \item \textbf{Periódico e Qualis}: publicado inicialmente como preprint
-  (arXiv:2409.11351, 2024); versão revisada por pares em periódico da área
-  de sistemas de controle (Qualis \emph{a confirmar} na Plataforma
-  Sucupira).
-  \item \textbf{Citações do artigo}: \emph{a confirmar} (trabalho recente,
-  de 2024, com histórico de citação ainda em formação).
-  \item \textbf{Autor principal}: Anusha Srikanthan.
-  \item \textbf{Índice h do autor principal}: \emph{a confirmar}
-  (pesquisadora em estágio inicial de carreira -- doutoranda na University
-  of Pennsylvania --, para a qual indicadores acumulativos como o índice h
-  tendem a ser pouco informativos dado o curto histórico de publicações).
-  \item \textbf{Índice i10}: \emph{a confirmar}.
-  \item \textbf{Citações do autor principal}: \emph{a confirmar}.
-\end{itemize}
+\subsection{Etapa 2 -- Especificação formal do algoritmo ADMM em ACSL}
+\label{subsec:etapa2}
 
-O artigo de \citeonline{srikanthan2024} propõe um esquema de MPC subótimo
-baseado em ADMM para o problema de regulador linear quadrático (LQR) com
-restrições de estado e entrada, decompondo o problema de MPC em
-atualizações iterativas de um subproblema de controle ótimo irrestrito
-(com solução analítica) e uma etapa de factibilidade sem dinâmica. A
-principal contribuição do artigo é demonstrar que, combinando uma
-estratégia de \textit{warm-start} com um número suficiente de iterações de
-ADMM por instante de amostragem, o esquema resultante estabiliza
-assintoticamente o sistema em malha fechada e preserva a factibilidade
-recursiva -- isto é, obtém, no domínio real, exatamente o tipo de garantia
-que este projeto pretende verificar em nível de código.
+Consiste na tradução das propriedades matemáticas de interesse -- otimalidade
+aproximada, satisfação das restrições do MPC, contração da sequência de
+iterados e limites sobre o erro de arredondamento -- em pré-condições,
+pós-condições e invariantes de laço expressos em ACSL, para cada uma das
+três etapas do ADMM (atualização de $x$, de $z$ e da variável dual
+$\lambda$). Esta etapa inclui a definição do modelo matemático de referência
+(em aritmética real) contra o qual o comportamento do código será
+contrastado.
 
-\textbf{Contribuição para este mestrado.} Este artigo fornece uma das
-formulações matemáticas de referência para a Etapa~6 da metodologia
-(Seção~\ref{subsec:etapa6}), servindo de base para a definição precisa das
-condições de estabilidade e factibilidade recursiva contra as quais os
-resultados da verificação formal em nível de código serão contrastados.
-A estrutura de decomposição do LQR proposta pelos autores (subproblema
-irrestrito mais etapa de factibilidade) é também candidata natural à
-especificação em ACSL desenvolvida na Etapa~2, por apresentar uma separação
-clara entre as etapas do algoritmo que facilita a formulação de invariantes
-de laço.
+\subsection{Etapa 3 -- Implementação em C}
+\label{subsec:etapa3}
 
-\section{Artigo: Suboptimal MPC with a Computation Governor: Stability, Recursive Feasibility, and Applications to ADMM}
-\label{sec:revisao-vanleeuwen2024}
+Consiste na implementação, em linguagem C, de uma versão do algoritmo
+MPC-ADMM com número fixo e finito de iterações, estruturada de forma
+compatível com os requisitos de anotação e verificação do Frama-C (por
+exemplo, uso de laços com limites explícitos, ausência de alocação dinâmica
+não controlada e representação explícita das dimensões das matrizes
+envolvidas).
 
-\begin{itemize}
-  \item \textbf{Periódico e Qualis}: publicado como preprint
-  (arXiv:2411.07919, 2024); Qualis \emph{a confirmar} na Plataforma
-  Sucupira, conforme o veículo de publicação definitivo.
-  \item \textbf{Citações do artigo}: \emph{a confirmar} (trabalho recente,
-  de 2024).
-  \item \textbf{Autor principal}: Steven van Leeuwen.
-  \item \textbf{Índice h do autor principal}: \emph{a confirmar}
-  (pesquisador em estágio inicial de carreira, vinculado à University of
-  Michigan e ao Johns Hopkins University Applied Physics Laboratory).
-  \item \textbf{Índice i10}: \emph{a confirmar}.
-  \item \textbf{Citações do autor principal}: \emph{a confirmar}.
-\end{itemize}
+\subsection{Etapa 4 -- Verificação com Frama-C/WP}
+\label{subsec:etapa4}
 
-O trabalho de \citeonline{vanleeuwen2024} propõe uma estratégia de
-\emph{governador computacional} (\textit{computation governor}) para
-viabilizar a implementação de MPC baseado em otimização inexata quando o
-tempo disponível para o cálculo da solução pode ser insuficiente. No
-contexto de MPC linear-quadrático e de uma classe de otimizadores que
-inclui o ADMM, os autores derivam condições sobre o ajuste do comando de
-referência pelo governador e sobre uma estratégia de aperto de restrições
-(\textit{constraint tightening}) que garantem, simultaneamente, factibilidade
-recursiva, convergência do comando de referência modificado e estabilidade
-em malha fechada. É proposto ainda um procedimento \textit{online} para
-selecionar o comando de referência modificado e construir um conjunto
-terminal implícito.
+Consiste na submissão do código anotado ao plugin WP do Frama-C, gerando as
+obrigações de prova correspondentes e conduzindo sua verificação por meio de
+solucionadores SMT (Alt-Ergo, Z3 e/ou CVC4). Espera-se que esta etapa seja
+iterativa, com refinamento sucessivo das anotações ACSL até que as
+obrigações de prova sejam integralmente discarregadas ou até que se
+identifiquem limitações fundamentais da abordagem para determinadas
+propriedades.
 
-\textbf{Contribuição para este mestrado.} Este artigo amplia o repertório
-de condições teóricas de estabilidade e factibilidade recursiva para
-MPC-ADMM com otimização inexata, complementando -- sob hipóteses distintas
--- os resultados de \citeonline{srikanthan2024}. Sua relevância para este
-projeto está em oferecer uma segunda referência independente para a
-Etapa~6 (Seção~\ref{subsec:etapa6}), permitindo avaliar se a metodologia de
-verificação formal proposta é compatível com mais de uma linha de prova
-de estabilidade existente na literatura, e não apenas com uma formulação
-particular. A estratégia de aperto de restrições descrita pelos autores
-também é um candidato relevante a ser incorporado como pré-condição
-formal na especificação ACSL do algoritmo, caso se opte por incluir o
-mecanismo de governador computacional no estudo de caso.
+\subsection{Etapa 5 -- Tratamento de erros de ponto flutuante com Gappa}
+\label{subsec:etapa5}
 
-\section{Capítulo de livro: On Closed-loop Dynamics of ADMM-based MPC}
-\label{sec:revisao-schulzedarup2021}
+Consiste na modelagem, em Gappa, das operações aritméticas de ponto
+flutuante realizadas pelo algoritmo, com vistas a obter limites rigorosos
+sobre os erros de arredondamento acumulados ao longo das iterações do ADMM,
+e na incorporação desses limites às pré-condições e invariantes
+especificados em ACSL na Etapa 2, de modo a viabilizar sua verificação
+conjunta com o Frama-C/WP.
+
+\subsection{Etapa 6 -- Análise da relação com as garantias teóricas de estabilidade}
+\label{subsec:etapa6}
+
+Consiste na análise comparativa entre as propriedades verificadas em nível
+de código (Etapas 4 e 5) e as condições estabelecidas na literatura de
+controle para estabilidade e factibilidade recursiva do MPC-ADMM em
+aritmética real (Seção~\ref{sec:estabilidade-mpc-admm}), explicitando
+quais hipóteses adicionais -- se houver -- são necessárias para que as
+garantias de código impliquem, ou sejam compatíveis com, as garantias de
+controle.
+
+\subsection{Etapa 7 -- Discussão e generalização}
+\label{subsec:etapa7}
+
+Consiste na consolidação dos resultados obtidos, na discussão das
+limitações da metodologia empregada e na indicação de possíveis extensões a
+outras variantes de ADMM (e.g., ADMM com passos aceleração, ADMM
+distribuído) ou a outros algoritmos de otimização de primeira ordem
+utilizados em MPC.
+
+\section{Estudo de caso}
+\label{sec:estudo-de-caso}
+
+A metodologia será aplicada a um sistema de controle de referência, a ser
+definido com base em exemplos consolidados na literatura de MPC (e.g., um
+sistema massa-mola-amortecedor ou um sistema de referência utilizado nos
+trabalhos de \citeonline{srikanthan2024}, \citeonline{vanleeuwen2024} ou
+\citeonline{schulzedarup2021}), de modo a permitir comparação direta com os
+resultados teóricos de estabilidade e factibilidade recursiva já
+estabelecidos para esse tipo de sistema. A escolha de um sistema de baixa
+dimensão nas etapas iniciais é intencional, visando isolar as dificuldades
+inerentes à verificação formal do algoritmo daquelas associadas à escala do
+problema de otimização.
+
+\section{Recursos}
+\label{sec:recursos}
+
+\subsection{Ferramentas de verificação formal}
+\label{subsec:recursos-verificacao}
 
 \begin{itemize}
-  \item \textbf{Veículo e Qualis}: capítulo do livro \textit{Recent
-  Advances in Model Predictive Control: Theory, Algorithms, and
-  Applications} (Lecture Notes in Control and Information Sciences,
-  v.~485, Springer, 2021); por se tratar de capítulo de livro, não se
-  aplica diretamente a classificação Qualis de periódico (Qualis de livros
-  \emph{a confirmar} na Plataforma Sucupira, se aplicável à área de
-  avaliação do PPGESE).
-  \item \textbf{Citações do trabalho}: \emph{a confirmar}.
-  \item \textbf{Autor principal}: Moritz Schulze Darup.
-  \item \textbf{Índice h do autor principal}: \emph{a confirmar}
-  (pesquisador estabelecido, professor na TU Dortmund University, com
-  perfil público no Google Scholar indicando um total superior a mil
-  citações acumuladas ao longo de sua produção em controle automático,
-  compatível com um índice h consolidado).
-  \item \textbf{Índice i10}: \emph{a confirmar}.
-  \item \textbf{Citações do autor principal}: da ordem de 1.300 a 1.400 no
-  total, segundo perfis públicos consultados (Google Scholar e
-  ResearchGate).
+  \item \textbf{Frama-C} (com o plugin \textbf{WP}): ambiente de análise
+  estática e geração de obrigações de prova a partir de código C anotado em
+  ACSL;
+  \item \textbf{ACSL}: linguagem de especificação formal utilizada para
+  anotar pré-condições, pós-condições e invariantes;
+  \item \textbf{Solucionadores SMT}: Alt-Ergo, Z3 e/ou CVC4, utilizados pelo
+  WP para descarregar as obrigações de prova geradas;
+  \item \textbf{Gappa}: ferramenta para prova automática de propriedades
+  sobre erros de arredondamento em aritmética de ponto flutuante.
 \end{itemize}
 
-O capítulo de \citeonline{schulzedarup2021} estuda a dinâmica em malha
-fechada de sistemas lineares sob MPC aproximado, com implementações
-baseadas em um número finito de iterações de ADMM por instante de
-amostragem. Os autores mostram que essa dinâmica em malha fechada pode ser
-descrita por meio de um modelo aumentado não linear e caracterizam um
-conjunto invariante em torno da origem aumentada, dentro do qual a
-dinâmica se torna linear. O trabalho inclui ainda um extenso benchmark
-numérico que investiga o desempenho do MPC aproximado para diferentes
-escolhas dos parâmetros do ADMM (em particular, o parâmetro de penalização
-$\rho$ e o número de iterações por instante de amostragem).
+\subsection{Ferramentas de desenvolvimento e escrita}
+\label{subsec:recursos-desenvolvimento}
 
-\textbf{Contribuição para este mestrado.} Este capítulo oferece uma
-formalização alternativa -- baseada em um modelo aumentado e em conjuntos
-invariantes -- às formulações de estabilidade discutidas nos artigos de
-\citeonline{srikanthan2024} e \citeonline{vanleeuwen2024}, ampliando o
-espectro de resultados matemáticos de referência para a Etapa~6
-(Seção~\ref{subsec:etapa6}). O tratamento explícito do número fixo de
-iterações do ADMM como parâmetro estrutural do sistema em malha fechada --
-e não apenas como fonte de erro a ser limitada -- é particularmente
-relevante para a formulação das invariantes de laço na Etapa~2
-(Seção~\ref{subsec:etapa2}), pois sugere uma forma natural de expressar,
-em ACSL, a relação entre o número de iterações executadas e as garantias
-de contração exigidas a cada instante de amostragem.
+\begin{itemize}
+  \item Linguagem \textbf{C} para a implementação do algoritmo MPC-ADMM;
+  \item \textbf{VS Code} com a extensão \textit{LaTeX Workshop} para a
+  redação do texto da dissertação, com compilação via
+  \texttt{pdflatex~$\rightarrow$~bibtex~$\rightarrow$~pdflatex~$\times2$},
+  utilizando o template \texttt{ufscthesisA4-alf.sty} (abnTeX2);
+  \item \textbf{GitHub} para versionamento do código-fonte e do texto da
+  dissertação (repositório \texttt{leafarsp/dissertacao-mestrado},
+  \textit{branch} \texttt{dev});
+  \item \textbf{Zotero} (v.~9.0.1) integrado ao \textbf{Obsidian}, para
+  gestão da revisão bibliográfica, com notas de literatura exportadas em
+  formato ABNT e indexadas via Dataview (vault versionado em
+  \texttt{leafarsp/mestradoOsidian}).
+\end{itemize}
+
+\subsection{Recursos computacionais}
+\label{subsec:recursos-computacionais}
+
+A execução do Frama-C/WP, dos solucionadores SMT e do Gappa não demanda
+recursos computacionais excepcionais, sendo compatível com estações de
+trabalho convencionais. Recursos computacionais adicionais poderão ser
+necessários caso o estudo de caso seja estendido a sistemas de maior
+dimensão, hipótese a ser avaliada ao longo do desenvolvimento do trabalho
+(Etapa~7).

@@ -9,69 +9,73 @@
 \section{Tema do projeto}
 \label{sec:tema}
 
-O presente projeto situa-se na interface entre controle preditivo baseado em
-modelo (\textit{Model Predictive Control} -- MPC), otimização convexa e
-verificação formal de software. O objeto de estudo é a verificação formal, em
-nível de implementação, de algoritmos MPC resolvidos por meio do
-\textit{Alternating Direction Method of Multipliers} (ADMM), considerando
-explicitamente os efeitos da aritmética de ponto flutuante sobre a execução do
+
+O MPC (\textit{Model Predictive Control} -- 
+MPC\sigla{MPC}{Model Predictive Control}) é uma técnica de controle que vem 
+sendo cada vez mais empregada em sistemas cŕiticos, como automotivos, 
+aeroespaciais e de automação industrial. Devido a criticidade desses sistemas, 
+tem-se demandado cada vez mais estudos que visem adicionar confiabilidade à 
+implementação de algoritmos de MPC.
+
+Estudos vem sendo realizados nessa área, como o trabalho de 
+\citeonline{cohen2018}, que propôs uma metodologia de verificação formal de algoritmos de otimização convexa, com estudo de caso no método do Elipsoide. 
+No entanto, a literatura ainda carece de estudos que abordem a verificação 
+formal de algoritmos MPC resolvidos por meio do 
+ADMM (\textit{Alternating Direction Method of Multipliers} -- 
+ADMM\sigla{ADMM}{Alternating Direction Method of Multipliers}), que se 
+consolidou como método de escolha para a resolução do problema de otimização 
+quadrática subjacente ao MPC, devido à sua simplicidade de implementação, baixo 
+custo por iteração e adequação a arquiteturas embarcadas.
+
+Iniciativas recentes vêm sendo realizadas para estabelecer condições sob as 
+quais o MPC-ADMM, mesmo executado com um número finito de iterações, preserva propriedades de estabilidade e factibilidade recursiva do sistema em malha f
+echada (\citeonline{srikanthan2024}; \citeonline{vanleeuwen2024}; 
+\citeonline{schulzedarup2021}). No entanto, essas garantias teóricas não abordam
+ se tais propriedades se mantêm quando o algoritmo é traduzido em código 
+executável, sujeito a erros de arredondamento, truncamento e demais efeitos da 
+representação em ponto flutuante. 
+  
+O presente projeto busca ocupar esse espaço, tomando como referência 
+metodológica a tese de doutorado de \citeonline{cohen2018}, que desenvolveu uma 
+abordagem de verificação formal -- baseada em lógica de Hoare, anotações 
+ACSL (\textit{ANSI/ISO C Specification Language})
+\sigla{ACSL}{ANSI/ISO C Specification Language} e nos ambientes Frama-C/WP e 
+Gappa -- para provar propriedades de corretude funcional e robustez numérica de 
+algoritmos de otimização convexa para o caso do método do Elipsoide. O objetivo 
+deste projeto é estender essa abordagem para o caso do MPC-ADMM, considerando 
+explicitamente os efeitos da aritmética de ponto flutuante sobre a execução do 
 código.
 
-O MPC é amplamente empregado no controle de sistemas dinâmicos sujeitos a
-restrições, sendo sua aplicação especialmente relevante em sistemas
-embarcados e de tempo real, nos quais o problema de otimização quadrática (QP)
-subjacente a cada instante de amostragem deve ser resolvido dentro de um
-orçamento computacional limitado. O ADMM tem se consolidado como método de
-escolha para essa finalidade por sua simplicidade de implementação, baixo
-custo por iteração e adequação a arquiteturas embarcadas. Paralelamente,
-resultados teóricos recentes estabelecem condições sob as quais o MPC-ADMM,
-mesmo executado com um número finito de iterações, preserva propriedades de
-estabilidade e factibilidade recursiva do sistema em malha fechada.
-
-O que essas garantias teóricas não abordam, contudo, é se tais propriedades
-se mantêm quando o algoritmo é traduzido em código executável, sujeito a
-erros de arredondamento, truncamento e demais efeitos da representação em
-ponto flutuante. Esse é o espaço que este projeto busca ocupar, tomando como
-referência metodológica a tese de doutorado de
-\citeonline{cohen2018}, que desenvolveu uma abordagem de verificação formal --
-baseada em lógica de Hoare, anotações ACSL e nos ambientes Frama-C/WP e
-Gappa -- para provar propriedades de corretude funcional e robustez numérica
-de algoritmos de otimização convexa, com estudo de caso no método do
-Elipsoide.
 
 \section{Problema de pesquisa}
 \label{sec:problema}
 
-Diversos trabalhos recentes demonstraram, no plano matemático, que
-implementações de MPC-ADMM com número finito de iterações podem preservar
-estabilidade assintótica e factibilidade recursiva sob condições bem
-definidas (ver, e.g., \citeonline{srikanthan2024};
-\citeonline{vanleeuwen2024}; \citeonline{schulzedarup2021}). Essas provas,
-no entanto, são conduzidas no domínio dos números reais, sem considerar a
-implementação concreta do algoritmo em código de baixo nível, tampouco os
-efeitos da aritmética de ponto flutuante sobre as operações realizadas a cada
-iteração.
-
-Formulado de maneira direta, o problema de pesquisa que orienta este projeto
-é o seguinte:
+Formulado de maneira direta, o problema de pesquisa que orienta este projeto é o
+ seguinte:
 
 \begin{quote}
-\textit{É possível verificar formalmente, em nível de código, que uma
-implementação de MPC-ADMM com número finito de iterações -- considerando os
-efeitos da aritmética de ponto flutuante -- preserva as garantias de
-estabilidade e factibilidade recursiva estabelecidas matematicamente para o
-algoritmo idealizado?}
-\end{quote}
+\textit{É possível verificar formalmente, em nível de código, que uma 
+implementação de MPC-ADMM com número finito de iterações -- considerando os 
+efeitos da aritmética de ponto flutuante -- preserva as garantias de 
+estabilidade e factibilidade recursiva estabelecidas matematicamente para o 
+algoritmo idealizado?} \end{quote}
 
-Essa pergunta desdobra-se em questões mais específicas: (i) como especificar
-formalmente, por meio de pré-condições, pós-condições e invariantes de laço
-em ACSL, as propriedades matemáticas de interesse (otimalidade aproximada,
-satisfação de restrições, contração da sequência de iterados); (ii) como
-delimitar, com ferramentas como o Gappa, os erros de arredondamento
-introduzidos pela aritmética de ponto flutuante e propagá-los através das
-provas; e (iii) em que medida as garantias obtidas em nível de código se
-relacionam --- e sob quais hipóteses adicionais --- com as garantias
-estabelecidas na literatura de controle para o algoritmo em aritmética exata.
+Essa pergunta desdobra-se em questões mais específicas:
+
+\begin{enumerate}[label=(\roman*)]
+  \item como especificar formalmente, por meio de pré-condições, pós-condições e
+invariantes de laço em ACSL, as propriedades matemáticas de interesse 
+(otimalidade aproximada, satisfação de restrições, contração da sequência de 
+iterados);
+
+  \item como delimitar, com ferramentas como o Gappa, os erros de arredondamento
+introduzidos pela aritmética de ponto flutuante e propagá-los através das 
+provas; e
+
+  \item em que medida as garantias obtidas em nível de código se relacionam --- 
+e sob quais hipóteses adicionais --- com as garantias estabelecidas na 
+literatura de controle para o algoritmo em aritmética exata.
+\end{enumerate}
 
 \section{Hipótese}
 \label{sec:hipotese}
@@ -79,21 +83,20 @@ estabelecidas na literatura de controle para o algoritmo em aritmética exata.
 A hipótese central deste projeto é a de que:
 
 \begin{quote}
-é possível construir especificações formais (em ACSL) e conduzir provas de
-corretude, por meio do arcabouço Frama-C/WP em conjunto com solucionadores
-SMT e com o auxílio do Gappa para o tratamento de erros de arredondamento,
-que demonstrem que uma implementação em código C do algoritmo ADMM aplicado
-ao MPC, executada com um número finito de iterações, satisfaz propriedades
-funcionais e de robustez numérica compatíveis com as garantias teóricas de
-estabilidade e factibilidade recursiva já estabelecidas na literatura.
-\end{quote}
+\textit{
+É possível construir especificações formais (em ACSL) e conduzir provas de 
+corretude, por meio do arcabouço Frama-C/WP em conjunto com solucionadores SMT 
+\sigla{SMT}{Satisfiability Modulo Theories} e com o auxílio do Gappa para o tratamento de erros de arredondamento, que demonstrem que uma implementação em 
+código C do algoritmo ADMM aplicado ao MPC, executada com um número finito de iterações, satisfaz propriedades funcionais e de robustez numérica compatíveis 
+com as garantias teóricas de estabilidade e factibilidade recursiva já 
+estabelecidas na literatura.}\end{quote}
 
-Subjacente a essa hipótese está a conjectura metodológica de que a abordagem
-empregada por \citeonline{cohen2018} para o método do Elipsoide é
-extensível -- com as devidas adaptações -- a algoritmos de otimização de
-primeira ordem como o ADMM, ainda que este apresente estrutura iterativa e
-tipos de não linearidade distintos (em particular, o operador de projeção na
-etapa de atualização de $z$).
+Subjacente a essa hipótese está a conjectura metodológica de que a abordagem 
+empregada por \citeonline{cohen2018} para o método do Elipsoide é extensível -- 
+com as devidas adaptações -- a algoritmos de otimização de primeira ordem como o
+ ADMM, ainda que este apresente estrutura iterativa e tipos de não linearidade 
+ distintos (em particular, o operador de projeção na etapa de atualização de 
+ $z$).
 
 \section{Objetivos}
 \label{sec:objetivos}
@@ -101,11 +104,10 @@ etapa de atualização de $z$).
 \subsection{Objetivo geral}
 \label{subsec:objetivo-geral}
 
-Desenvolver e aplicar uma metodologia de verificação formal, fundamentada em
-lógica de Hoare e em anotações ACSL, para demonstrar propriedades de
-corretude funcional e de robustez numérica de uma implementação em código C
-do algoritmo ADMM aplicado à resolução do problema de otimização quadrática
-associado ao MPC.
+Desenvolver e aplicar uma metodologia de verificação formal, fundamentada em 
+lógica de Hoare e em anotações ACSL, para demonstrar propriedades de corretude 
+funcional e de robustez numérica de uma implementação em código C do algoritmo 
+ADMM aplicado à resolução do problema de otimização quadrática associado ao MPC.
 
 \subsection{Objetivos específicos}
 \label{subsec:objetivos-especificos}

@@ -6,104 +6,99 @@
 \chapter{Referencial Teórico}
 \label{cap:referencial-teorico}
 
-Este capítulo apresenta os fundamentos teóricos necessários ao
-desenvolvimento do projeto, organizados em três eixos: (i) controle
-preditivo baseado em modelo (MPC) e sua resolução via ADMM, incluindo os
-resultados recentes de estabilidade e factibilidade recursiva para
-implementações com número finito de iterações; (ii) verificação formal de
-software, com ênfase em lógica de Hoare, ACSL e no ambiente Frama-C/WP; e
-(iii) o tratamento formal de erros de arredondamento em aritmética de ponto
-flutuante, com destaque para a ferramenta Gappa. O capítulo encerra-se com
-uma discussão do trabalho de \citeonline{cohen2018}, tomado como principal
-referência metodológica deste projeto.
+Este capítulo apresenta os fundamentos teóricos necessários ao  desenvolvimento 
+do projeto, organizados em três eixos: 
+
+(i) controle preditivo baseado em modelo (MPC) e sua resolução via ADMM, 
+incluindo os resultados recentes de estabilidade e factibilidade recursiva para implementações com número finito de iterações; 
+
+(ii) verificação formal de software, com ênfase em lógica de Hoare, ACSL e no ambiente Frama-C/WP; e
+
+(iii) o tratamento formal de erros de arredondamento em aritmética de ponto flutuante, com destaque para a ferramenta Gappa. 
+
+
 
 \section{Controle Preditivo Baseado em Modelo (MPC)}
 \label{sec:mpc}
 
-O MPC é uma estratégia de controle em que, a cada instante de amostragem, um
-problema de otimização é resolvido sobre um horizonte finito de predição,
-gerando uma sequência de ações de controle das quais apenas a primeira é
-efetivamente aplicada ao sistema; o processo é então repetido no instante
-seguinte, segundo o princípio de horizonte deslizante (\textit{receding
-horizon}). Essa reotimização recorrente permite incorporar restrições sobre
-estados e entradas de forma explícita, o que constitui uma das principais
-vantagens do MPC frente a outras estratégias de controle.
+O MPC é uma estratégia de controle em que, a cada instante de amostragem, um 
+problema de otimização é resolvido sobre um horizonte finito de predição, 
+gerando uma sequência de ações de controle das quais apenas a primeira é 
+efetivamente aplicada ao sistema; o processo é então repetido no instante 
+eguinte, segundo o princípio de horizonte deslizante 
+(\textit{receding horizon}). Essa reotimização recorrente permite incorporar restrições sobre estados e entradas de forma explícita, o que constitui uma das principais vantagens do MPC frente a outras estratégias de controle.
 
-Em sua formulação mais usual para sistemas lineares invariantes no tempo com
-restrições poliedrais e função custo quadrática, o problema de otimização
-resolvido a cada instante de amostragem é um problema de programação
-quadrática (QP), cuja estrutura permite a aplicação de métodos de otimização
-convexa especializados. A viabilidade prática do MPC em aplicações
-embarcadas e de tempo real depende diretamente da eficiência computacional
-do método empregado para resolver esse QP dentro do período de amostragem
-disponível.
+Em sua formulação mais usual para sistemas lineares invariantes no tempo com restrições poliedrais e função custo quadrática, o problema de otimização 
+resolvido a cada instante de amostragem é um problema de programação quadrática 
+(QP), cuja estrutura permite a aplicação de métodos de otimização convexa especializados. A viabilidade prática do MPC em aplicações embarcadas e de tempo
+ real depende diretamente da eficiência computacional do método empregado para resolver esse QP dentro do período de amostragem disponível.
 
 Dois resultados teóricos são centrais para a formulação de MPC com garantias:
-a \emph{estabilidade} do sistema em malha fechada, usualmente estabelecida
-por meio de uma função de Lyapunov associada ao custo ótimo, e a
-\emph{factibilidade recursiva}, que assegura que, se o problema de otimização
-é factível em um instante, ele permanece factível nos instantes
-subsequentes. Ambas as propriedades são tradicionalmente demonstradas sob a
-hipótese de que o problema de otimização é resolvido de forma exata (ou até
-uma tolerância arbitrariamente pequena) em cada instante de amostragem.
+a \emph{estabilidade} do sistema em malha fechada, usualmente estabelecida por 
+meio de uma função de Lyapunov associada ao custo ótimo, e a \emph{factibilidade recursiva}, que assegura que, se o problema de otimização é factível em um 
+instante, ele permanece factível nos instantes subsequentes. Ambas as 
+propriedades são tradicionalmente demonstradas sob a hipótese de que o problema 
+de otimização é resolvido de forma exata (ou até uma tolerância arbitrariamente pequena) em cada instante de amostragem.
 
 \section{O algoritmo ADMM}
 \label{sec:admm}
 
-O \textit{Alternating Direction Method of Multipliers} (ADMM) é um método de
-otimização de primeira ordem que decompõe um problema de otimização convexa
-com estrutura separável em subproblemas mais simples, resolvidos de forma
-alternada. Para um problema da forma
+O \textit{Alternating Direction Method of Multipliers} (ADMM) é um método de otimização de primeira ordem que decompõe um problema de otimização convexa com estrutura separável em subproblemas mais simples, resolvidos de forma alternada.
+ Para um problema da forma
 
 \begin{equation}
   \min_{x,z} \; f(x) + g(z) \quad \text{sujeito a} \quad Ax + Bz = c,
   \label{eq:admm-problem}
 \end{equation}
+\simbolo{$x$}{Variável de decisão do problema de otimização}
+\simbolo{$z$}{Variável de decisão do problema de otimização}
+\simbolo{$f$}{Função objetivo associada à variável $x$}
+\simbolo{$g$}{Função objetivo associada à variável $z$}
+\simbolo{$A$}{Matriz de restrição associada à variável $x$}
+\simbolo{$B$}{Matriz de restrição associada à variável $z$}
+\simbolo{$c$}{Vetor de restrição do problema de otimização}
 
-o ADMM opera sobre o Lagrangiano aumentado, alternando entre a minimização
-em relação a $x$, a minimização em relação a $z$ (frequentemente reduzida a
-uma operação de projeção, quando $g$ é a função indicadora de um conjunto
-convexo) e a atualização da variável dual $\lambda$:
+
+o ADMM opera sobre o Lagrangiano aumentado, alternando entre a minimização em 
+relação a $x$, a minimização em relação a $z$ (frequentemente reduzida a uma 
+operação de projeção, quando $g$ é a função indicadora de um conjunto convexo) e
+ a atualização da variável dual $\lambda$:
 
 \begin{align}
-  x^{k+1} &= \arg\min_x \; f(x) + \tfrac{\rho}{2}\,\lVert Ax + Bz^k - c + \lambda^k \rVert_2^2, \\
+  x^{k+1} &= \arg\min_x \; f(x) + \tfrac{\rho}{2}\,\lVert Ax + Bz^k - c + 
+  \lambda^k \rVert_2^2, \\
   z^{k+1} &= \arg\min_z \; g(z) + \tfrac{\rho}{2}\,\lVert Ax^{k+1} + Bz - c + \lambda^k \rVert_2^2, \\
   \lambda^{k+1} &= \lambda^k + Ax^{k+1} + Bz^{k+1} - c.
 \end{align}
+\simbolo{$\lambda$}{Multiplicador de lagrange associado à restrição $Ax + Bz = 
+c$}
 
-Essa estrutura torna o ADMM particularmente adequado à resolução do QP
-associado ao MPC em plataformas embarcadas: cada iteração envolve operações
-de baixo custo computacional (tipicamente a solução de um sistema linear
-com fatoração pré-computada, seguida de uma projeção sobre um conjunto
-simples), o que permite sua implementação em hardware com recursos
-limitados. Em contrapartida, o número de iterações necessário para atingir
-uma tolerância de otimalidade especificada não é conhecido a priori de
-forma exata, o que motiva a análise específica do comportamento do MPC
-quando o ADMM é executado com um número finito -- e por vezes fixo -- de
-iterações.
 
-\section{Estabilidade e factibilidade recursiva em MPC-ADMM com iterações finitas}
+Essa estrutura torna o ADMM particularmente adequado à resolução do QP associado
+ ao MPC em plataformas embarcadas: cada iteração envolve operações de baixo 
+ custo computacional (tipicamente a solução de um sistema linear com fatoração pré-computada, seguida de uma projeção sobre um conjunto simples), o que 
+ permite sua implementação em hardware com recursos limitados. Em contrapartida,
+  o número de iterações necessário para atingir uma tolerância de otimalidade especificada não é conhecido a priori de forma exata, o que motiva a análise específica do comportamento do MPC quando o ADMM é executado com um número 
+  finito -- e por vezes fixo -- de iterações.
+
+\section{Estabilidade e factibilidade recursiva em MPC-ADMM com iterações 
+finitas}
 \label{sec:estabilidade-mpc-admm}
 
-A execução do ADMM com um número finito de iterações produz, em geral, uma
-solução aproximada do QP, e não a solução ótima exata assumida nas provas
-clássicas de estabilidade do MPC. Esse descolamento entre a teoria clássica
-e a prática motivou uma linha de pesquisa voltada a estabelecer condições
-sob as quais as garantias de estabilidade e factibilidade recursiva se
-mantêm mesmo quando o problema de otimização é resolvido apenas
-aproximadamente.
+A execução do ADMM com um número finito de iterações produz, em geral, uma 
+solução aproximada do QP, e não a solução ótima exata assumida nas provas 
+clássicas de estabilidade do MPC. Esse descolamento entre a teoria clássica e a prática motivou uma linha de pesquisa voltada a estabelecer condições sob as 
+quais as garantias de estabilidade e factibilidade recursiva se mantêm mesmo 
+quando o problema de otimização é resolvido apenas aproximadamente.
 
-Trabalhos recentes avançaram nessa direção sob diferentes hipóteses e
-estruturas de prova. \citeonline{srikanthan2024} estabelecem condições sobre
-o número de iterações do ADMM suficientes para garantir estabilidade prática
-e factibilidade recursiva do MPC resultante. \citeonline{vanleeuwen2024}
-analisam o comportamento do MPC-ADMM sob truncamento de iterações,
-propondo caracterizações do conjunto de estados para os quais a
-factibilidade recursiva é preservada. \citeonline{schulzedarup2021}
-investigam, por sua vez, o efeito de soluções subótimas do QP -- tal como
-as produzidas por um número finito de iterações de um método de primeira
-ordem -- sobre a estabilidade da malha fechada, propondo condições
-suficientes de robustez.
+Trabalhos recentes avançaram nessa direção sob diferentes hipóteses e estruturas
+ de prova. \citeonline{srikanthan2024} estabelecem condições sobre o número de iterações do ADMM suficientes para garantir estabilidade prática e 
+ factibilidade recursiva do MPC resultante. \citeonline{vanleeuwen2024} analisam
+  o comportamento do MPC-ADMM sob truncamento de iterações, propondo 
+  caracterizações do conjunto de estados para os quais a factibilidade recursiva
+   é preservada. \citeonline{schulzedarup2021} investigam, por sua vez, o efeito
+    de soluções subótimas do QP -- tal como as produzidas por um número finito 
+    de iterações de um método de primeira ordem -- sobre a estabilidade da malha fechada, propondo condições suficientes de robustez.
 
 Em conjunto, esses trabalhos consolidam, no domínio dos números reais, o
 entendimento das condições sob as quais o MPC-ADMM com iterações finitas
@@ -115,61 +110,35 @@ que este projeto busca abordar por meio de verificação formal.
 \section{Verificação formal de software}
 \label{sec:verificacao-formal}
 
-A verificação formal de software compreende um conjunto de técnicas voltadas
-a estabelecer, por meios matemáticos, que um programa satisfaz determinadas
-propriedades para todo o domínio de entradas especificado -- em contraste
-com técnicas de validação baseadas em testes, que cobrem apenas um
-subconjunto finito de casos. Entre as abordagens de verificação formal,
-destaca-se a \emph{lógica de Hoare}, que permite raciocinar sobre a
-corretude de programas por meio de triplas da forma
-$\{P\}\; C \;\{Q\}$, em que $P$ é uma pré-condição, $C$ é um trecho de
-código e $Q$ é a pós-condição garantida após a execução de $C$, desde que
-$P$ seja satisfeita antes da execução.
+A verificação formal de software compreende um conjunto de técnicas voltadas a estabelecer, por meios matemáticos, que um programa satisfaz determinadas propriedades para todo o domínio de entradas especificado -- em contraste com técnicas de validação baseadas em testes, que cobrem apenas um subconjunto 
+finito de casos. Entre as abordagens de verificação formal, destaca-se a 
+\emph{lógica de Hoare}, que permite raciocinar sobre a corretude de programas 
+por meio de triplas da forma $\{P\}\; C \;\{Q\}$, em que $P$ é uma pré-condição,
+ $C$ é um trecho de código e $Q$ é a pós-condição garantida após a execução de 
+ $C$, desde que $P$ seja satisfeita antes da execução.
 
-A aplicação prática da lógica de Hoare a programas escritos em linguagens
-como C é viabilizada por linguagens de especificação como a
-\emph{ACSL} (\textit{ANSI/ISO C Specification Language}), que permite anotar
-o código-fonte com pré-condições, pós-condições, invariantes de laço e
-variantes de terminação, expressas por meio de anotações em comentários
-especiais, sem alterar a semântica executável do programa.
+A aplicação prática da lógica de Hoare a programas escritos em linguagens como C
+ é viabilizada por linguagens de especificação como a \emph{ACSL} 
+ (\textit{ANSI/ISO C Specification Language}), que permite anotar o código-fonte
+  com pré-condições, pós-condições, invariantes de laço e variantes de 
+  terminação, expressas por meio de anotações em comentários especiais, sem 
+  alterar a semântica executável do programa.
 
 \section{Frama-C, o plugin WP e o tratamento de erros de ponto flutuante}
 \label{sec:framac-wp-gappa}
 
-O \emph{Frama-C} é um ambiente de análise estática para programas em
-linguagem C que oferece suporte a diferentes plugins de verificação, entre
-os quais o plugin \emph{WP} (\textit{Weakest Precondition}), responsável por
-gerar, a partir do código anotado em ACSL, obrigações de prova (\textit{proof
-obligations}) que são então submetidas a solucionadores SMT (como Alt-Ergo,
-Z3 ou CVC4) para verificação automática ou semiautomática.
+O \emph{Frama-C} é um ambiente de análise estática para programas em linguagem C
+ que oferece suporte a diferentes plugins de verificação, entre os quais o 
+ plugin \emph{WP} (\textit{Weakest Precondition}), responsável por gerar, a 
+ partir do código anotado em ACSL, obrigações de prova 
+ (\textit{proof obligations}) que são então submetidas a solucionadores SMT 
+ (como Alt-Ergo, Z3 ou CVC4) para verificação automática ou semiautomática.
 
-Quando o código sob verificação opera sobre números de ponto flutuante --
-como é o caso de implementações práticas de algoritmos de otimização --,
-surge a necessidade de tratar formalmente os erros de arredondamento
-inerentes a essa representação. A ferramenta \emph{Gappa} foi desenvolvida
-especificamente para esse fim, permitindo demonstrar limites rigorosos sobre
-erros de arredondamento e propagá-los ao longo de sequências de operações
-aritméticas, de modo compatível com sua utilização em conjunto com Frama-C/WP
-na verificação de propriedades numéricas de programas.
-
-\section{O trabalho de referência: Cohen (2018)}
-\label{sec:cohen2018}
-
-A tese de doutorado de \citeonline{cohen2018} constitui a principal
-referência metodológica deste projeto. Nesse trabalho, o autor desenvolve
-uma metodologia de verificação formal de algoritmos de otimização convexa em
-nível de implementação, combinando lógica de Hoare, anotações ACSL e as
-ferramentas Frama-C/WP e Gappa, com estudo de caso no método do Elipsoide.
-A metodologia permite demonstrar, simultaneamente, a corretude funcional do
-algoritmo (isto é, que a implementação de fato calcula o que se pretende
-calcular) e sua robustez numérica (isto é, que os erros decorrentes da
-aritmética de ponto flutuante são delimitados e não comprometem as
-propriedades de interesse).
-
-Este projeto propõe estender essa metodologia -- originalmente concebida
-para um algoritmo de otimização convexa de estrutura distinta -- ao
-algoritmo ADMM aplicado ao MPC, considerando as especificidades desse
-algoritmo, notadamente sua estrutura iterativa por blocos e o operador de
-projeção presente na atualização da variável $z$, bem como sua relação com
-as garantias de estabilidade e factibilidade recursiva discutidas na
-Seção~\ref{sec:estabilidade-mpc-admm}.
+Quando o código sob verificação opera sobre números de ponto flutuante -- como é
+ o caso de implementações práticas de algoritmos de otimização --, surge a 
+necessidade de tratar formalmente os erros de arredondamento inerentes a essa 
+representação. A ferramenta \emph{Gappa} foi desenvolvida especificamente para 
+esse fim, permitindo demonstrar limites rigorosos sobre erros de arredondamento 
+e propagá-los ao longo de sequências de operações aritméticas, de modo 
+compatível com sua utilização em conjunto com Frama-C/WP na verificação de 
+propriedades numéricas de programas.
