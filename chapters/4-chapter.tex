@@ -23,7 +23,7 @@ sistemas embarcados. Quanto à abordagem, a pesquisa é predominantemente
 qualitativa, uma vez que seu principal produto consiste em provas formais e
 na análise de sua relação com resultados teóricos preexistentes, ainda que
 etapas de implementação e verificação envolvam elementos quantitativos
-(e.g., tempo de verificação, número de obligations de prova, limites
+(e.g., tempo de verificação, número de provas, limites
 numéricos obtidos). Quanto aos objetivos, classifica-se como pesquisa
 exploratória e metodológica, dado que investiga a viabilidade de estender
 uma metodologia existente -- a de \citeonline{cohen2018} -- a uma nova
@@ -42,13 +42,18 @@ definidos no Capítulo~\ref{cap:introducao}, sendo descritas a seguir.
 \label{subsec:etapa1}
 
 Consiste no levantamento sistemático e na análise crítica da literatura
-sobre (i) estabilidade e factibilidade recursiva de esquemas MPC-ADMM com
-número finito de iterações, e (ii) verificação formal de algoritmos de
+sobre 
+\begin{itemize}
+  \item (i) estabilidade e factibilidade recursiva de esquemas MPC-ADMM com
+número finito de iterações, e 
+  \item (ii) verificação formal de algoritmos de
 otimização, com ênfase no trabalho de \citeonline{cohen2018}. Essa etapa é
 conduzida com apoio do fluxo de gestão bibliográfica já estabelecido
 (Zotero + Obsidian, com notas de literatura vinculadas por \textit{citekey}
 e indexação via Dataview), permitindo a organização incremental dos
 conceitos, lacunas e resultados relevantes à medida que a leitura avança.
+\end{itemize}
+
 
 \subsection{Etapa 2 -- Especificação formal do algoritmo ADMM em ACSL}
 \label{subsec:etapa2}
@@ -79,7 +84,7 @@ Consiste na submissão do código anotado ao plugin WP do Frama-C, gerando as
 obrigações de prova correspondentes e conduzindo sua verificação por meio de
 solucionadores SMT (Alt-Ergo, Z3 e/ou CVC4). Espera-se que esta etapa seja
 iterativa, com refinamento sucessivo das anotações ACSL até que as
-obrigações de prova sejam integralmente discarregadas ou até que se
+obrigações de prova sejam integralmente descarregadas ou até que se
 identifiquem limitações fundamentais da abordagem para determinadas
 propriedades.
 
@@ -93,7 +98,8 @@ e na incorporação desses limites às pré-condições e invariantes
 especificados em ACSL na Etapa 2, de modo a viabilizar sua verificação
 conjunta com o Frama-C/WP.
 
-\subsection{Etapa 6 -- Análise da relação com as garantias teóricas de estabilidade}
+\subsection{Etapa 6 -- Análise da relação com as garantias teóricas de 
+estabilidade}
 \label{subsec:etapa6}
 
 Consiste na análise comparativa entre as propriedades verificadas em nível
@@ -118,7 +124,7 @@ utilizados em MPC.
 
 A metodologia será aplicada a um sistema de controle de referência, a ser
 definido com base em exemplos consolidados na literatura de MPC (e.g., um
-sistema massa-mola-amortecedor ou um sistema de referência utilizado nos
+sistema de pêndulo-invertido ou um sistema de referência utilizado nos
 trabalhos de \citeonline{srikanthan2024}, \citeonline{vanleeuwen2024} ou
 \citeonline{schulzedarup2021}), de modo a permitir comparação direta com os
 resultados teóricos de estabilidade e factibilidade recursiva já
@@ -155,8 +161,7 @@ problema de otimização.
   \texttt{pdflatex~$\rightarrow$~bibtex~$\rightarrow$~pdflatex~$\times2$},
   utilizando o template \texttt{ufscthesisA4-alf.sty} (abnTeX2);
   \item \textbf{GitHub} para versionamento do código-fonte e do texto da
-  dissertação (repositório \texttt{leafarsp/dissertacao-mestrado},
-  \textit{branch} \texttt{dev});
+  dissertação (repositório \texttt{leafarsp/dissertacao-mestrado});
   \item \textbf{Zotero} (v.~9.0.1) integrado ao \textbf{Obsidian}, para
   gestão da revisão bibliográfica, com notas de literatura exportadas em
   formato ABNT e indexadas via Dataview (vault versionado em
